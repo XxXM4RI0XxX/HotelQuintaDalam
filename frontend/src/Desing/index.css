@@ -1,0 +1,669 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --panel-bg: rgba(245, 245, 245, .92);
+  --text: #111;
+  --muted: #8b8b8b;
+  --accent: #b46116;
+  --active-pill: #bfeee8;
+  --shadow: 0 16px 40px rgba(0, 0, 0, .18);
+  --reserve-bg: #0b4a78;
+  --reserve-border: #083b60;
+}
+
+/*Imagen de fondo*/
+
+.bg {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  z-index: -1;
+
+  background-image: url('/public/images-src/fondo.png');
+  background-position: center;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  overscroll-behavior-block: auto;
+}
+
+/*Contenedor Principal (El panel "translúcido")*/
+.panel {
+  width: min(1250px, calc(100% - 48px));
+  margin: auto;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding-bottom: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 1;
+}
+
+.panel-header {
+  padding: 18px 18px 6px;
+  text-align: center;
+}
+
+.content {
+  padding: 20px 40px;
+}
+
+/*Encabezado*/
+
+.hero-top {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 20px 35px;
+  height: 150px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgb(80, 64, 54);
+  z-index: 1000;
+  transition: all 0.2s ease;
+}
+
+.hero-top.shrink {
+  height: 70px;
+}
+
+.hero-logo {
+  height: 80px;
+  width: auto;
+  display: block;
+  position: absolute;
+  left: 12%;
+  transform: translateX(-50%);
+}
+
+/*Barra de reservación rápida*/
+
+.booking-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 20px;
+
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 10px 15px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  max-width: 1000px;
+
+  position: absolute;
+  left: 45%;
+  transform: translateX(-50%);
+}
+
+.booking-bar.shrink .booking-bar {
+  padding: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+  transition: background 0.2s ease;
+  position: relative;
+}
+
+.booking-bar.shrink .item {
+  min-height: 20px;
+}
+
+.item:hover {
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+}
+
+.label {
+  font-size: 12px;
+  color: #888;
+  transition: all 0.2s ease;
+}
+
+.booking-bar.shrink .label {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+}
+
+.divider {
+  width: 1px;
+  height: 45px;
+  background: #ddd;
+}
+
+.booking-bar.shrink .divider {
+  height: 25px;
+}
+
+.btn-buscar {
+  flex: 0;
+}
+
+.btn-buscar {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-buscar:hover {
+  background: #1a252f;
+  transform: translateY(-1px);
+}
+
+.booking-bar.shrink .btn-buscar {
+  padding: 8px 15px;
+  font-size: 14px;
+  border-radius: 20px;
+}
+
+.calendar-popup {
+  position: fixed;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.dropdown-personas {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+  padding: 10px;
+  z-index: 1000;
+}
+
+.option {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #eee;
+}
+
+/*Barra de navegación*/
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(255, 255, 255, .0);
+  border-radius: 6px;
+  flex-wrap: wrap;
+  position: absolute;
+  top: 40%;
+  right: 35px;
+}
+
+.nav.shrink {
+  top: 25%;
+}
+
+button {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav button {
+  color: #e6e49f;
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.nav button:hover {
+  background: rgba(139, 130, 121, 0.651);
+}
+
+.nav button.active {
+  background: var(--active-pill);
+  color: #2a2a2a;
+}
+
+.nav-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(0, 0, 0, .25);
+}
+
+/* Pie de página (footer) */
+.site-footer {
+  padding: 30px 20px 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border-top: 2px solid var(--accent);
+  margin-top: 40px;
+  color: var(--text);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-title {
+  color: var(--reserve-bg);
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 5px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.footer-section p {
+  font-size: 0.95rem;
+  margin: 5px 0;
+  color: #333;
+}
+
+.footer-social {
+  align-items: center;
+  text-align: center;
+}
+
+.footer-social .footer-title {
+  align-self: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.social-link {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+}
+
+.social-icon {
+  width: 35px;
+  height: 35px;
+}
+
+.validators-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #555;
+}
+
+/*Diseño Orgánico del index (Zig-Zag)*/
+.fila-informativa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  /* Separación entre texto e imagen */
+  margin: 40px 0;
+  text-align: left;
+}
+
+/*Clase que invierte el orden para poner la imagen a la izquierda */
+.fila-informativa.reversa {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.texto-info {
+  flex: 1;
+  /* Toma la mitad del espacio */
+  font-size: 1.1rem;
+}
+
+.img-info {
+  flex: 1;
+  /* Toma la otra mitad */
+  max-width: 550px;
+  /* Hace la imagen más grande y llamativa */
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  object-fit: cover;
+}
+
+/*Tarjetas de habitaciones y botones*/
+.seccion-centrada {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.habitacion-vista-rapida {
+  display: inline-block;
+  margin: 20px;
+}
+
+.img-habitacion {
+  width: 384px;
+  /*Aumento del tamaño*/
+  height: 264px;
+  object-fit: cover;
+  /*border: 3px solid var(--accent);*/
+  /*border-radius: 8px;*/
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+  /*Efecto suave*/
+}
+
+/*Efecto 3D al pasar el mouse por las habitaciones*/
+.img-habitacion:hover {
+  transform: scale(1.05);
+}
+
+.btn-primario {
+  padding: 12px 28px;
+  background: var(--reserve-bg);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-primario:hover {
+  background: var(--reserve-border);
+}
+
+.btn-secundario {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.site-footer {
+  padding: 18px 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, .35);
+  border-top: 1px solid rgba(0, 0, 0, .12);
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  transition: transform .15s ease, background-color .15s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 0, 0, .06);
+}
+
+.social-link:focus-visible {
+  outline: 3px solid rgba(11, 74, 120, .55);
+  outline-offset: 3px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Estilos para las imágenes de Inicio.jsx */
+.img-redondeada {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.swiper {
+  width: 100%;
+  max-width: 800px;
+  height: 400px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Estilos para formularios y mensajes de verificación */
+.Form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.Form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.Form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.Form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.Form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.Form button {
+  width: 100%;
+  padding: 12px;
+  background: var(--reserve-bg);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.Form button:hover {
+  background: var(--reserve-border);
+}
+
+.Form button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Mensajes de validación */
+.error {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+.success {
+  color: #27ae60;
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+.warning {
+  color: #f39c12;
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+.checking {
+  color: #3498db;
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+/* Checkbox personalizado */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+/* Estilos para requisitos de contraseña */
+.password-requirements {
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.requirement {
+  font-size: 0.85rem;
+  margin: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.requirement.valid {
+  color: #27ae60;
+}
+
+.requirement.invalid {
+  color: #e74c3c;
+}
+
+/* ==========================================
+   CORRECCIONES UI - FASE 2.1 (Header Definitivo)
+   ========================================== */
+
+/* 1. Anclar el header al techo de la ventana, no de la página */
+header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px !important;
+  z-index: 9999 !important;
+  /* Siempre por encima de cualquier componente */
+  transition: padding 0.3s ease;
+  /* Transición suave para matar el parpadeo */
+}
+
+/* 2. Proteger el espacio de los elementos de búsqueda */
+header .seccion-busqueda,
+header form {
+  margin: 0;
+  z-index: 10;
+}
+
+/* 3. Limpiar el error del empujón general */
+body {
+  padding-top: 0 !important;
+}
+
+/* 4. El verdadero escudo: separar solo el contenido (panel) del header fijo */
+.panel {
+  margin-top: 140px !important;
+}
